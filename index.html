@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge – Student Skill Gap Analyzer & Placement Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ AUTH PAGE (FULL) ═══════════════════ -->
+ <div id="auth-page" class="auth-container">
+
+  <!-- LOGO -->
+  <div class="auth-logo">
+    <div class="logo-box">SB</div>
+    <h1>SkillBridge</h1>
+    <p>Placement Predictor & Skill Analyzer</p>
+  </div>
+
+  <!-- CARD -->
+  <div class="auth-card-main">
+
+    <!-- TOGGLE -->
+    <div class="auth-toggle">
+      <button id="loginTab" class="active" onclick="switchAuth('login')">Login</button>
+      <button id="registerTab" onclick="switchAuth('register')">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+
+      <div class="form-group">
+        <label>ID</label>
+        <input type="text" id="auth-login-id">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="auth-login-password">
+      </div>
+
+      <button class="auth-btn" onclick="authLogin()">Login</button>
+
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerForm" style="display:none;">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="auth-reg-name">
+        </div>
+
+        <div class="form-group">
+          <label>Student ID</label>
+          <input type="text" id="auth-reg-id">
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="auth-reg-email">
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="auth-reg-phone">
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="auth-reg-password">
+        </div>
+
+        <div class="form-group">
+          <label>Branch</label>
+          <select id="auth-reg-branch">
+            <option>MCA</option>
+            <option>CSE</option>
+            <option>IT</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Year</label>
+          <select id="auth-reg-year">
+            <option>2025</option>
+            <option>2026</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>CGPA</label>
+          <input type="number" id="auth-reg-cgpa">
+        </div>
+
+        <div class="form-group">
+          <label>Backlogs</label>
+          <input type="number" id="auth-reg-backlogs">
+        </div>
+
+        <div class="form-group">
+          <label>10th %</label>
+          <input type="number" id="auth-reg-10th">
+        </div>
+
+        <div class="form-group">
+          <label>12th %</label>
+          <input type="number" id="auth-reg-12th">
+        </div>
+
+        <!-- IMPORTANT -->
+        <div class="form-group full">
+          <label>Technical Skills</label>
+          <input type="text" id="auth-reg-skills">
+        </div>
+
+      </div>
+
+      <button class="auth-btn" onclick="authRegister()">Register</button>
+
+    </div>
+
+  </div>
+</div>
+<!--
+<div id="auth-page">
+
+  <div class="section-header">
+    <div>
+      <div class="section-title">Login / Register</div>
+      <div class="section-sub">Access SkillBridge Platform</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- FULL REGISTRATION FORM 
+    <div class="card">
+      <div class="card-title">Create New Account</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="auth-reg-name" />
+        </div>
+
+        <div class="form-group">
+          <label>Student ID *</label>
+          <input type="text" id="auth-reg-id" />
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="auth-reg-email" />
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="auth-reg-phone" />
+        </div>
+
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="auth-reg-password" />
+        </div>
+
+        <div class="form-group">
+          <label>Branch</label>
+          <select id="auth-reg-branch">
+            <option>Computer Science Engineering</option>
+            <option>Information Technology</option>
+            <option>Electronics & Communication</option>
+            <option>MCA</option>
+            <option>BCA</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Year</label>
+          <select id="auth-reg-year">
+            <option>2025</option>
+            <option>2026</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>CGPA</label>
+          <input type="number" id="auth-reg-cgpa" />
+        </div>
+
+        <div class="form-group">
+          <label>Backlogs</label>
+          <input type="number" id="auth-reg-backlogs" value="0" />
+        </div>
+
+        <div class="form-group">
+          <label>10th %</label>
+          <input type="number" id="auth-reg-10th" />
+        </div>
+
+        <div class="form-group">
+          <label>12th %</label>
+          <input type="number" id="auth-reg-12th" />
+        </div>
+
+        <div class="form-group full">
+          <label>Skills</label>
+          <input type="text" id="auth-reg-skills" />
+        </div>
+      </div>
+
+      <button class="btn btn-primary mt16" onclick="authRegister()">
+        Register
+      </button>
+    </div>
+
+    <!-- LOGIN 
+    <div class="card">
+      <div class="card-title">Login</div>
+
+      <div class="form-group">
+        <label>ID</label>
+        <input type="text" id="auth-login-id" />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="auth-login-password" />
+      </div>
+
+      <button class="btn btn-primary mt16" onclick="authLogin()">
+        Login
+      </button>
+    </div>
+
+  </div>
+</div> -->
+
+<div id="app" style="display:none;">
+  <!-- your whole existing app -->
+
+  <!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+  <nav class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">SkillBridge</div>
+      
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Main</div>
+      <button class="nav-btn active" onclick="showPage('dashboard', this)">
+        <span class="nav-icon">◈</span><span>Dashboard</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('registration', this)">
+  <span class="nav-icon">👤</span>
+  <span id="profileTabText">Register / Login</span>
+</button>
+      <button class="nav-btn" onclick="showPage('assessment', this)">
+        <span class="nav-icon">✎</span><span>Assessment</span>
+        <span class="nav-badge">MCQ</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Analytics</div>
+      <button class="nav-btn" onclick="showPage('skillgap', this)">
+        <span class="nav-icon">◎</span><span>Skill Gap</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('prediction', this)">
+        <span class="nav-icon">⚡</span><span>Prediction</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('companies', this)">
+        <span class="nav-icon">⬡</span><span>Companies</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Insights</div>
+      <button class="nav-btn" onclick="showPage('roadmap', this)">
+        <span class="nav-icon">↗</span><span>Roadmap</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('ranking', this)">
+        <span class="nav-icon">⊞</span><span>Rankings</span>
+      </button>
+
+    </div>
+
+    <div class="sidebar-footer">
+      <div id="sidebarStudent">No student loaded</div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ MAIN ═══════════════════ -->
+  <main class="main">
+    <div class="topbar">
+      <div class="page-title" id="pageTitle">Dashboard Overview</div>
+      <div class="topbar-right">
+  
+  
+
+  <div class="student-badge" id="topBarStudent"
+       onclick="showPage('dashboard', document.querySelectorAll('.nav-btn')[0])">
+    👤 My Profile
+  </div>
+
+  <button id="logoutBtn" class="logoutBtnk"
+          onclick="logoutStudent()">
+    ➜] Log out
+  </button>
+</div>
+    </div>
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+
+      <!-- HEADER ROW -->
+      <div class="section-header">
+        <div>
+          <div class="section-title">◈ Student Dashboard</div>
+          <div class="section-sub">Individual student analytics, skill profile &amp; placement overview</div>
+        </div>
+        <div class="flex gap8">
+          
+          
+        </div>
+      </div>
+
+      <!-- NO STUDENT STATE -->
+      <div id="dash-empty" class="dash-no-student">
+        <div class="dash-no-student-icon">🎓</div>
+        <div class="dash-no-student-title">Register as a Student</div>
+        <div class="dash-no-student-sub">Select a student from the dropdown above, or register a new one to view their personal dashboard.</div>
+        <div class="flex gap8" style="justify-content:center;">
+          <button class="btn btn-primary"
+                  onclick="showPage('registration', document.querySelectorAll('.nav-btn')[1])">
+            Register or Login
+          </button>
+        
+        </div>
+      </div>
+
+      <!-- STUDENT DASHBOARD BODY (shown when student selected) -->
+      <div id="dash-body" style="display:none;">
+
+        <!-- PROFILE BANNER -->
+        <div class="profile-banner">
+          <div class="flex gap16" style="align-items:flex-start;flex-wrap:wrap;">
+            <div>
+              <div class="profile-avatar" id="dash-avatar">A</div>
+              <div class="profile-name" id="dash-name">Student Name</div>
+              <div class="profile-id" id="dash-id-branch">ID · Branch</div>
+              <div class="profile-meta">
+                <div class="profile-chip" id="dash-chip-year">2025</div>
+                <div class="profile-chip" id="dash-chip-cgpa">CGPA: —</div>
+                <div class="profile-chip" id="dash-chip-backlogs">0 Backlogs</div>
+                <div class="profile-chip" id="dash-chip-email">email</div>
+              </div>
+            </div>
+            <div style="margin-left:auto;text-align:right;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.45);font-family:'JetBrains Mono',monospace;margin-bottom:6px;">PLACEMENT SCORE</div>
+              <div id="dash-big-score" style="font-family:'Syne',sans-serif;font-size:56px;font-weight:800;color:#4ade80;line-height:1;">—</div>
+              <div id="dash-big-level" style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:2px;">Run assessment to calculate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 STAT BOXES -->
+        <div class="grid-4 mb16">
+          <div class="stat-box stat-box-accent">
+            <div class="stat-icon">📊</div>
+            <div class="stat-value text-accent" id="dash-skill-score">—</div>
+            <div class="stat-label">Overall Skill Score</div>
+            <div class="stat-change" id="dash-skill-note">Pending assessment</div>
+          </div>
+          <div class="stat-box stat-box-blue">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-value text-accent3" id="dash-apt-score">—</div>
+            <div class="stat-label">Aptitude Score</div>
+            <div class="stat-change" id="dash-apt-note">Pending assessment</div>
+          </div>
+          <div class="stat-box stat-box-orange">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-value text-accent2" id="dash-eligible-cos">—</div>
+            <div class="stat-label">Eligible Companies</div>
+            <div class="stat-change" id="dash-eligible-note">Out of 8 total</div>
+          </div>
+          <div class="stat-box stat-box-red">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-value text-red" id="dash-gap-count">—</div>
+            <div class="stat-label">Skill Gaps Found</div>
+            <div class="stat-change" id="dash-gap-note">Domains below threshold</div>
+          </div>
+        </div>
+
+        <!-- RADAR CHART + SKILL BARS -->
+        <div class="grid-2 mb16">
+          <div class="card">
+            <div class="card-title">Skill Radar — Domain Performance</div>
+            <canvas id="radarChart" width="320" height="260"></canvas>
+          </div>
+          <div class="card green">
+            <div class="card-title">Domain Score Breakdown</div>
+            <div id="dash-skill-bars">
+              <div class="empty-msg" style="padding:40px 0;">Complete assessment to see skill bars</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLACEMENT SCORE BREAKDOWN + COMPANY SUMMARY -->
+        <div class="grid-2 mb16">
+          <div class="card accent2">
+            <div class="card-title">Placement Score — Factor Breakdown</div>
+            <div id="dash-factor-bars">
+              <div class="empty-msg" style="padding:40px 0;">Complete assessment to view</div>
+            </div>
+          </div>
+          <div class="card accent3">
+            <div class="card-title">Top Eligible Companies</div>
+            <div id="dash-company-list">
+              <div class="empty-msg" style="padding:40px 0;">No data yet</div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- ── REGISTRATION ── -->
+    <div class="page" id="page-registration">
+  <div class="section-header">
+    <div>
+      <div class="section-title">👤 My Profile</div>
+      <div class="section-sub">View and manage your profile</div>
+    </div>
+  </div>
+
+  <!-- PROFILE VIEW -->
+  <div id="profile-view" class="card">
+    <div class="card-title">Profile Details</div>
+
+    <div id="profile-details"></div>
+
+    <div class="mt16 flex gap8">
+      <button class="btn btn-primary" onclick="enableEditProfile()">Edit Profile</button>
+      <button class="btn btn-secondary" onclick="logoutStudent()">Logout</button>
+    </div>
+  </div>
+
+  <!-- EDIT FORM (HIDDEN INITIALLY) -->
+  <div id="profile-edit" class="card" style="display:none;">
+    <div class="card-title">Edit Profile</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" />
+      </div>
+
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" id="reg-phone" />
+      </div>
+
+      <div class="form-group">
+        <label>CGPA</label>
+        <input type="number" id="reg-cgpa" />
+      </div>
+
+      <div class="form-group">
+        <label>Backlogs</label>
+        <input type="number" id="reg-backlogs" />
+      </div>
+
+      <div class="form-group full">
+        <label>Skills</label>
+        <input type="text" id="reg-skills" />
+      </div>
+    </div>
+
+    <div class="mt16 flex gap8">
+      <button class="btn btn-primary" onclick="updateProfile()">Save Changes</button>
+      <button class="btn btn-secondary" onclick="cancelEditProfile()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+    <!-- ── ASSESSMENT ── -->
+    <div class="page" id="page-assessment">
+      <div class="section-header">
+        <div>
+          <div class="section-title">✎ Online Assessment</div>
+          <div class="section-sub">Adaptive MCQ test across 6 skill domains</div>
+        </div>
+        <div id="assessment-status" class="pill">Login/Register First</div>
+      </div>
+
+      <div id="assessment-select" class="card mb16">
+        <div class="card-title">Assessment Setup</div>
+        <div class="form-grid">
+          
+          <div class="form-group">
+            <label>Assessment Domain</label>
+            <select id="assess-domain">
+              <option value="all">All Domains (Full Test)</option>
+              <option value="dsa">Data Structures &amp; Algorithms</option>
+              <option value="prog">Programming &amp; OOP</option>
+              <option value="dbms">Database Management</option>
+              <option value="os">Operating Systems</option>
+              <option value="aptitude">Aptitude &amp; Reasoning</option>
+              <option value="webdev">Web Development</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary mt16" onclick="startAssessment()">▶ Start Assessment</button>
+      </div>
+
+      <div id="assessment-body" style="display:none;">
+        <div class="card mb16 card-active-border">
+          <div class="assessment-meta">
+            <div>
+              <div class="meta-label">Question</div>
+              <div class="meta-value"><span id="q-current">1</span> / <span id="q-total">10</span></div>
+            </div>
+            <div>
+              <div class="meta-label">Domain</div>
+              <div id="q-domain" class="pill" style="margin-top:4px;"></div>
+            </div>
+            <div>
+              <div class="meta-label">Time Remaining</div>
+              <div id="q-timer" class="timer-display">25:00</div>
+            </div>
+            <div>
+              <div class="meta-label">Score</div>
+              <div id="q-score" class="score-display">0</div>
+            </div>
+          </div>
+          <div class="progress-bar-wrap mt16">
+            <div class="progress-fill" id="q-progress" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="question-area"></div>
+
+        <div class="flex gap8 mt16" style="justify-content:flex-end;">
+          <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" disabled>← Prev</button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next →</button>
+          <button class="btn btn-success" id="btn-submit" onclick="submitAssessment()" style="display:none;">✓ Submit</button>
+        </div>
+      </div>
+
+      <div id="assessment-result" style="display:none;">
+        <div class="grid-3 mb16">
+          <div class="stat-box"><div class="stat-value text-accent" id="res-total-score"></div><div class="stat-label">Overall Score</div></div>
+          <div class="stat-box"><div class="stat-value text-green" id="res-correct"></div><div class="stat-label">Correct Answers</div></div>
+          <div class="stat-box"><div class="stat-value text-red" id="res-wrong"></div><div class="stat-label">Incorrect Answers</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Domain-wise Performance</div>
+          <div id="domain-results"></div>
+          <div class="mt16 flex gap8">
+            <button class="btn btn-primary" onclick="viewSkillGap()">View Skill Gap Analysis →</button>
+            <button class="btn btn-secondary" onclick="resetAssessment()">New Assessment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SKILL GAP ── -->
+    <div class="page" id="page-skillgap">
+      <div class="section-header">
+        <div>
+          <div class="section-title">◎ Skill Gap Analyzer</div>
+          <div class="section-sub">Gap detection using sorted priority ranking &amp; graph dependencies</div>
+        </div>
+       
+      </div>
+      <div id="skillgap-body">
+        <div class="empty-page-msg">Do the Assessment first</div>
+      </div>
+    </div>
+
+    <!-- ── PREDICTION ── -->
+    <div class="page" id="page-prediction">
+      <div class="section-header">
+        <div>
+          <div class="section-title">⚡ Placement Predictor</div>
+          <div class="section-sub">Decision tree model with multi-factor probability analysis</div>
+        </div>
+       
+      </div>
+      <div id="prediction-body">
+        <div class="empty-page-msg">Select a student to run placement prediction</div>
+      </div>
+    </div>
+
+    <!-- ── COMPANIES ── -->
+    <div class="page" id="page-companies">
+      <div class="section-header">
+        <div>
+          <div class="section-title">⬡ Company Requirements</div>
+          <div class="section-sub">Eligibility matching engine — sorted by CTC &amp; fit score</div>
+        </div>
+        
+      </div>
+
+      <div class="grid-4 mb16">
+        <div class="stat-box"><div class="stat-value text-green" id="comp-eligible">—</div><div class="stat-label">Eligible Companies</div></div>
+        <div class="stat-box"><div class="stat-value text-yellow" id="comp-partial">—</div><div class="stat-label">Partially Eligible</div></div>
+        <div class="stat-box"><div class="stat-value text-red" id="comp-ineligible">—</div><div class="stat-label">Not Eligible</div></div>
+        <div class="stat-box"><div class="stat-value text-accent2" id="comp-best-ctc">—</div><div class="stat-label">Best CTC (LPA)</div></div>
+      </div>
+
+      <div id="company-cards" class="grid-3">
+        <div class="empty-page-msg" style="grid-column:span 3;">Select a student to see company eligibility</div>
+      </div>
+    </div>
+
+    <!-- ── ROADMAP ── -->
+    <div class="page" id="page-roadmap">
+      <div class="section-header">
+        <div>
+          <div class="section-title">↗ Learning Roadmap</div>
+          <div class="section-sub">Personalized improvement plan based on skill gaps</div>
+        </div>
+       
+      </div>
+      <div id="roadmap-body">
+        <div class="empty-page-msg">Select a student to generate personalized learning roadmap</div>
+      </div>
+    </div>
+
+    <!-- ── RANKINGS ── -->
+    <div class="page" id="page-ranking">
+      <div class="section-header">
+        <div>
+          <div class="section-title">⊞ Student Rankings</div>
+          <div class="section-sub">Priority queue sorted by composite placement score</div>
+        </div>
+        <select id="rank-sort" class="select-inline" onchange="renderRankings()">
+          <option value="placement">Sort: Placement %</option>
+          <option value="skill">Sort: Skill Score</option>
+          <option value="cgpa">Sort: CGPA</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th><th>Student</th><th>ID</th><th>Branch</th>
+                <th>CGPA</th><th>Skill Score</th><th>Placement %</th>
+                <th>Eligible Cos.</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="rankBody">
+              <tr><td colspan="9" class="empty-msg">No students to rank yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  
+
+  </main>
+
+  <!-- ── TOAST ── -->
+  <div id="toast"></div>
+
+  <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/registration.js"></script>
+  <script src="js/assessment.js"></script>
+  <script src="js/skillgap.js"></script>
+  <script src="js/prediction.js"></script>
+  <script src="js/companies.js"></script>
+  <script src="js/roadmap.js"></script>
+  <script src="js/rankings.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  </div>
+</body>
+</html>
